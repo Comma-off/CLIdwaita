@@ -1,4 +1,5 @@
 """Palette loading and glyph-outline helpers shared by every generator."""
+import math
 import re
 import tomllib
 from functools import lru_cache
@@ -25,21 +26,27 @@ def mix(a, b, t):
     return "#%02x%02x%02x" % tuple(round(x + (y - x) * t) for x, y in zip(rgb(a), rgb(b)))
 
 
-def lift(h):
-    """Same hue at terminal brightness: CSS oklch(from h L calc(c * C) h), clipped to sRGB."""
+def oklch(h, light=None, chroma=1, turn=0):
+    """CSS oklch(from h L calc(c * chroma) calc(h + turn)), clipped to sRGB. light=None keeps the lightness."""
     lin = [(v / 255 / 12.92 if v <= 10.31 else ((v / 255 + .055) / 1.055) ** 2.4) for v in rgb(h)]
     M1 = ((.4122214708, .5363325363, .0514459929), (.2119034982, .6806995451, .1073969566), (.0883024619, .2817188376, .6299787005))
     l, m, s = (sum(a * b for a, b in zip(row, lin)) ** (1 / 3) for row in M1)
-    k = CFG["accent"]["chroma"]
-    L = CFG["accent"]["lightness"]
-    a = k * (1.9779984951 * l - 2.4285922050 * m + .4505937099 * s)
-    b = k * (.0259040371 * l + .7827717662 * m - .8086757660 * s)
+    L = .2104542553 * l + .7936177850 * m - .0040720468 * s if light is None else light
+    a = chroma * (1.9779984951 * l - 2.4285922050 * m + .4505937099 * s)
+    b = chroma * (.0259040371 * l + .7827717662 * m - .8086757660 * s)
+    c, d = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    a, b = a * c - b * d, a * d + b * c
     l, m, s = (v ** 3 for v in (L + .3963377774 * a + .2158037573 * b, L - .1055613458 * a - .0638541728 * b,
                                 L - .0894841775 * a - 1.2914855480 * b))
     out = (4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s,
            -.0041960863 * l - .7034186147 * m + 1.7076147010 * s)
     f = lambda v: 12.92 * v if v <= .0031308 else 1.055 * v ** (1 / 2.4) - .055
     return "#%02x%02x%02x" % tuple(round(255 * min(1, max(0, f(max(0, v))))) for v in out)
+
+
+def lift(h):
+    """Same hue at terminal brightness."""
+    return oklch(h, CFG["accent"]["lightness"], CFG["accent"]["chroma"])
 
 
 def palette(name):

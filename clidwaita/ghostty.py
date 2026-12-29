@@ -1,15 +1,12 @@
 """Ghostty themes: CLI-blue, CLI-teal ... CLI-gray (GNOME calls its gray accent "slate")."""
-from .common import ACCENTS, DIST, mix, palette, rgb
+from .common import ACCENTS, DIST, mix, oklch, palette, rgb
 
 LABEL = {"slate": "gray"}
-# the ANSI slot that takes the accent itself, so prompts and ls match the desktop
-SLOT = {"blue": "blue", "teal": "cyan", "green": "green", "yellow": "yellow", "orange": "yellow",
-        "red": "red", "pink": "magenta", "purple": "magenta", "slate": "blue"}
-
-
-# how far each ANSI colour leans towards the accent; red and green stay closest to
-# themselves, so errors and diffs still read as such
-LEAN = {"red": .15, "green": .2, "yellow": .35, "blue": .45, "magenta": .45, "cyan": .45}
+# These keep their own colour, because it means something (errors, diffs, warnings).
+FIXED = ("red", "green", "yellow")
+# These are only decoration in most programs, so they become the accent and its neighbours
+# on the colour wheel. (Blending them with the accent instead turns opposites into grey.)
+TURN = {"blue": 0, "magenta": -32, "cyan": 32}
 
 
 def contrast(a, b):
@@ -25,10 +22,11 @@ def theme(name):
     # paler text with the red accent, or errors would not stand out from it
     text, bold = mix(accent, P["white"], .55 if name == "red" else .3), mix(accent, P["white"], .7)
     comment = next(c for t in range(50, 101) if contrast(c := mix(bg, accent, t / 100), bg) >= 4.6)
-    ansi = {c: mix(P[c], accent, t) for c, t in LEAN.items()}
-    ansi[SLOT[name]] = accent
-    normal = [mix(bg, accent, .16), *(ansi[c] for c in LEAN), text]
-    bright = [comment, *(mix(ansi[c], P["white"], .4) for c in LEAN), bold]
+    ansi = {c: P[c] for c in FIXED} | {c: oklch(accent, turn=t) for c, t in TURN.items()}
+    if name in FIXED:
+        ansi[name] = accent
+    normal = [mix(bg, accent, .16), *(ansi[c] for c in ansi), text]
+    bright = [comment, *(mix(ansi[c], P["white"], .4) for c in ansi), bold]
     lines = [f"palette = {i}={c}" for i, c in enumerate(normal + bright)]
     lines += [f"background = {bg}", f"foreground = {text}", f"cursor-color = {accent}", f"cursor-text = {bg}",
               f"selection-background = {accent}", f"selection-foreground = {bg}"]
