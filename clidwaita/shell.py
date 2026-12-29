@@ -14,14 +14,16 @@ stage { font-family: "@{font}", monospace; color: @{fg}; }
 /* top bar: a status line */
 #panel { background-color: @{bg}; box-shadow: inset 0 -1px 0 0 @{accent}; font-weight: normal; }
 #panel .panel-button, #panel .panel-button.clock-display { border: 0px; border-radius: 0; color: @{fg}; font-weight: normal; box-shadow: none; }
-#panel .panel-button:hover, #panel .panel-button:focus { background-color: @{raised}; color: @{accent}; box-shadow: none; }
+#panel .panel-button:hover, #panel .panel-button:focus { background-color: @{raised}; color: @{accent}; box-shadow: inset 0 -1px 0 0 @{accent}; }
 #panel .panel-button:active, #panel .panel-button:checked,
-#panel .panel-button:active:hover, #panel .panel-button:checked:hover { background-color: @{accent}; color: @{bg}; box-shadow: none; }
-#panel .panel-button.clock-display:hover .clock { background-color: @{raised}; color: @{accent}; box-shadow: none; }
-#panel .panel-button.clock-display:checked .clock, #panel .panel-button.clock-display:active .clock { background-color: @{accent}; color: @{bg}; box-shadow: none; }
+#panel .panel-button:active:hover, #panel .panel-button:checked:hover { background-color: @{accent}; color: @{bg}; box-shadow: inset 0 -1px 0 0 @{accent}; }
+#panel .panel-button.clock-display .clock { border: 0px; padding: 0 10px; }   /* fills the bar, like the other buttons */
+#panel .panel-button.clock-display:hover .clock, #panel .panel-button.clock-display:focus .clock { background-color: @{raised}; color: @{accent}; box-shadow: inset 0 -1px 0 0 @{accent}; }
+#panel .panel-button.clock-display:checked .clock, #panel .panel-button.clock-display:active .clock { background-color: @{accent}; color: @{bg}; box-shadow: inset 0 -1px 0 0 @{accent}; }
 #panel .panel-button#panelActivities .workspace-dot { border-radius: 0; background-color: @{accent}; }
 #panel .panel-button#panelActivities:checked .workspace-dot { background-color: @{bg}; }
-#panel .panel-button.screen-recording-indicator, #panel .panel-button.screen-sharing-indicator { background-color: @{red}; color: @{bg}; }
+#panel .panel-button.screen-recording-indicator, #panel .panel-button.screen-recording-indicator:hover, #panel .panel-button.screen-recording-indicator:focus, #panel .panel-button.screen-recording-indicator:active, #panel .panel-button.screen-recording-indicator:checked, #panel .panel-button.screen-recording-indicator:active:hover, #panel .panel-button.screen-recording-indicator:checked:hover,
+#panel .panel-button.screen-sharing-indicator, #panel .panel-button.screen-sharing-indicator:hover, #panel .panel-button.screen-sharing-indicator:focus, #panel .panel-button.screen-sharing-indicator:active, #panel .panel-button.screen-sharing-indicator:checked, #panel .panel-button.screen-sharing-indicator:active:hover, #panel .panel-button.screen-sharing-indicator:checked:hover { border: 0px; background-color: @{red}; color: @{bg}; box-shadow: inset 0 -1px 0 0 @{accent}; }
 
 /* frames */
 .popup-menu-content, .candidate-popup-content, .quick-settings, .quick-toggle-menu, .datemenu-popover,
