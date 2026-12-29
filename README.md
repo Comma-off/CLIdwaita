@@ -5,7 +5,7 @@ theme that redraws the icon of every installed app as coloured ASCII art (folder
 Ghostty themes, mouse cursors, and ASCII wallpapers.
 Everything follows the accent colour you pick in Settings > Appearance.
 
-![Files and Text Editor with CLIdwaita](preview/desktop.png)
+![Files and Ghostty with CLIdwaita](preview/desktop.png)
 
 ## Install
 
