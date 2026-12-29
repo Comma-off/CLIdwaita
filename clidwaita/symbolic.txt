@@ -1,0 +1,1296 @@
+# The small one-colour icons in toolbars, menus and the top bar.
+#
+#   @ icon names (without -symbolic; "S:" is short for "org.gnome.Settings-")
+#   the drawing, up to about 5 x 4 characters, ended by an empty line
+#
+# "@3.4 names" sets the character size (the whole icon is 16). "@text names" writes the
+# line in the normal font instead. Battery, volume, Wi-Fi and mobile signal are in symbolic.py.
+
+@ list-add value-increase tab-new adw-tab-new window-new zoom-in bookmark-new address-book-new contact-new appointment-new
+ |
+-+-
+ |
+
+@2.8 go-down pan-down adw-expander-arrow notification-expand osk-hide
+\  /
+ \/
+
+@2.8 go-up pan-up group-collapse
+ /\
+/  \
+
+@2.8 go-next pan-end carousel-arrow-next arrow-next adw-tab-overflow
+\
+ \
+ /
+/
+
+@2.8 go-previous pan-start carousel-arrow-previous
+ /
+/
+\
+ \
+
+@ go-last
+\  |
+ \ |
+ / |
+/  |
+
+@ go-first
+|  /
+| /
+| \
+|  \
+
+@ go-bottom folder-download document-save browser-download
+ |
+ |
+\|/
+---
+
+@ go-top
+---
+/|\
+ |
+ |
+
+@4 go-jump send-to document-send mail-forward external-link adw-external-link call-outgoing format-text-direction format-text-direction-ltr
+___\
+   /
+
+@4 mail-reply-sender mail-replied call-incoming format-text-direction-rtl
+/___
+\
+
+@4 mail-reply-all osk-delete
+//__
+\\
+
+@ software-update-available osk-shift network-transmit
+/|\
+ |
+ |
+
+@ network-receive
+ |
+ |
+\|/
+
+@ network-transmit-receive network-idle mail-send-receive
+/|
+ | |
+ | |
+   |/
+
+@ osk-caps-lock caps-lock
+ /\
+/  \
+ ||
+----
+
+@3 window-close remove-custom-icon mail-mark-junk process-stop edit-clear preview-close cancel-operation file-operation-cancelled call-stop action-unavailable media-tape-eject cross-small
+\ /
+ x
+/ \
+
+@3.4 window-minimize
+____
+
+@ window-maximize media-playback-stop view-paged orientation-landscape orientation-landscape-inverse adw-adaptive-preview paper focus-legacy-systray checkbox video-single-display screenshot-ui-window preferences-desktop-apps screencast-stop
+ __
+|  |
+|  |
+|__|
+
+@ checkbox-checked selection-mode
+ __/
+| /|
+|v_|
+
+@ window-restore edit-copy view-restore video-joined-displays
+/--
+| __
+ /  \
+ \__/
+
+@ radio radio-unchecked ornament-dot-unchecked
+ __
+/  \
+\__/
+
+@ radio-checked ornament-dot-checked media-record record-screen screencast-recorded
+ __
+/()\
+\__/
+
+@ object-select mail-mark-notjunk check hc-check ornament-check file-operation-finished checkmark check-outlined check-plain background-selected
+    /
+   /
+\ /
+ v
+
+@ starred star-new
+_/\_
+\##/
+/\/\
+
+@ non-starred
+_/\_
+\  /
+/\/\
+
+@ semi-starred
+_/\_
+\# /
+/\/\
+
+@ bullet hc-bullet message-indicator document-modified
+()
+
+@ adw-entry-apply emblem-default emblem-ok
+    /
+   /
+\ /
+ v
+
+@ open-menu list-drag-handle
+----
+----
+----
+
+@ view-more
+.
+.
+.
+
+@ view-more-horizontal content-loading user-status-pending image-loading text-direction
+...
+
+@ view-grid view-app-grid shell-focus-app-grid S:applications
+[][]
+[][]
+
+@ view-list view-list-bullet
+. --
+. --
+. --
+
+@ sidebar-show adw-sidebar goa-panel shell-focus-dash
+ ___
+|=| |
+|=| |
+|_|_|
+
+@ sidebar-show-right
+ ___
+| |=|
+| |=|
+|_|_|
+
+@ view-dual shell-display-extend-all
+ _ _
+| | |
+| | |
+|_|_|
+
+@ view-fullscreen zoom-fit-best screenshot-ui-area
+/- -\
+|   |
+|   |
+\- -/
+
+@ view-sort-ascending
+-
+--
+---
+----
+
+@ view-sort-descending
+----
+---
+--
+-
+
+@ view-refresh system-reboot object-rotate-right adw-rotate-cw gesture-rotate-clockwise process-working
+ __|
+/ -'
+|  |
+\__/
+
+@ object-rotate-left adw-rotate-acw gesture-rotate-anticlockwise
+|__
+'- \
+|  |
+\__/
+
+@ media-playlist-repeat
+/--\
+|  v
+^  |
+\--/
+
+@ media-playlist-repeat-song
+/--\
+| 1v
+^  |
+\--/
+
+@4 media-playlist-shuffle
+-\/>
+-/\>
+
+@ power-profile-performance
+ ___
+/  /\
+| / |
+\___/
+
+@ power-profile-balanced
+ ___
+/ | \
+| | |
+\___/
+
+@ power-profile-power-saver
+ ___
+/\  \
+| \ |
+\___/
+
+@ view-pin
+ __
+ ||
+/__\
+ ||
+
+@ view-reveal screen-shared colorimeter-colorhug S:accessibility-seeing
+ ___
+/(_)\
+\___/
+
+@ view-conceal screen-privacy
+ ___/
+/ / \
+\/__/
+
+@ camera-photo camera-web org.gnome.Snapshot S:camera-access screenshot-recorded screenshooter adw-screenshot applets-screenshooter
+ ===
+/ _ \
+|(_)|
+\___/
+
+@ edit-find system-search find-location shell-focus-search preferences-system-search nautilus-folder-search folder-saved-search focus-search S:search
+ __
+/  \
+\__/
+    \
+
+@ edit-paste
+ _=_
+|'-'|
+|   |
+|___|
+
+@ edit-cut cut cut-large
+\  /
+ \/
+ /\
+o  o
+
+@ edit-select-all
+/--\
+|##|
+|##|
+\--/
+
+@ edit-select edit-select-text pointer-primary-click mouse-primary-click
+|\
+| \
+|  \
+|-\'
+
+@ edit-undo document-revert
+/__
+\  \
+   |
+ _/
+
+@ edit-redo
+ __\
+/  /
+|
+ \_
+
+@ edit-clear-all
+ |
+ |
+/_\
+|||
+
+@ document-edit adw-entry-edit text-editor accessories-text-editor error-correct
+  /\
+ / /
+/ /
+|/
+
+@ format-indent-more
+----
+\ --
+/ --
+----
+
+@ format-indent-less
+----
+/ --
+\ --
+----
+
+@ media-seek-forward
+\ \
+ \ \
+ / /
+/ /
+
+@ media-seek-backward
+ / /
+/ /
+\ \
+ \ \
+
+@ format-justify-left
+----
+---
+----
+--
+
+@ format-justify-center
+----
+ --
+----
+ --
+
+@ format-justify-fill
+----
+----
+----
+----
+
+@ format-justify-right
+----
+ ---
+----
+  --
+
+@ insert-link emblem-symbolic-link
+/-/-\
+\-/-/
+
+@ document-new
+ _
+| \
+|+ |
+|__|
+
+@ document-properties document-print-preview document-page-setup
+ _
+| \
+|' |
+||_|
+
+@ document-print printer printer-network printer-printing image-print S:printers
+ __
+_||_
+|--|
+|[]|
+
+@ document-open folder-open folder-visiting folder-drag-accept
+ __
+/  \_
+| /--/
+|/__/
+
+@ folder inode-directory folder-remote folder-publicshare system-file-manager org.gnome.Nautilus
+ _
+| \__
+|   |
+|___|
+
+@ folder-new
+ _
+| \__
+| + |
+|___|
+
+@ folder-documents
+ _
+| \
+|==|
+|__|
+
+@ folder-music audio-x-generic applications-multimedia
+ __
+|  |
+|  |
+o  o
+
+@ folder-pictures
+ ___
+| o |
+|/\/|
+|___|
+
+@ folder-videos video-x-generic media-view-subtitles
+ ___
+||\ |
+||/ |
+|___|
+
+@ media-playback-start
+|\
+| \
+| /
+|/
+
+@ folder-templates
+ -
+' \
+'  '
+'--'
+
+@ user-home go-home
+ /\
+/  \
+|  |
+|[]|
+
+@ user-desktop
+ ___
+|---|
+|   |
+|___|
+
+@ user-trash edit-delete S:trash-file-history
+_==_
+|  |
+|  |
+\__/
+
+@ user-trash-full
+_==_
+|##|
+|##|
+\__/
+
+@ emote-love
+/\/\
+\  /
+ \/
+
+@ user-bookmarks
+ __
+|  |
+|  |
+|/\|
+
+@ network-server libreoffice-base
+ __
+|=o|
+|=o|
+|__|
+
+@ network-workgroup network-wired preferences-system-sharing network-wired-acquiring preferences-system-network S:network S:sharing nm-device-wired io.github.nozwock.Packet
+ []
+ /\
+/  \
+[][]
+
+@ network-wired-disconnected network-wired-no-route network-offline network-error network-no-route
+ []
+ /
+/  x
+[]
+
+@ applications-system applications-utilities emblem-system preferences-system preferences-other cog-wheel applications-engineering org.gnome.Settings org.gnome.tweaks com.github.tchx84.Flatseal
++--+
+|/\|
+|\/|
++--+
+
+@ text-x-generic x-office-document accessories-character-map org.gnome.TextEditor org.gnome.Papers com.github.jeromerobert.pdfarranger libreoffice-writer libreoffice-main
+ _
+| \
+|--|
+|__|
+
+@ image-x-generic insert-image x-office-drawing preferences-desktop-wallpaper applications-graphics org.gnome.Loupe libreoffice-draw slideshow
+ ___
+| o |
+|/\/|
+|___|
+
+@ package-x-generic org.gnome.FileRoller com.github.AppManager
+/==\
+|[]|
+|  |
+|__|
+
+@ x-office-spreadsheet accessories-calculator org.gnome.Calculator libreoffice-calc
+ ___
+|_|_|
+|_|_|
+|_|_|
+
+@ x-office-presentation gnome-power-manager wellbeing S:screen-time S:wellbeing org.gnome.SystemMonitor resources processes libreoffice-impress
+   |
+ | |
+||||
+----
+
+@ x-office-calendar org.gnome.Calendar org.gnome.Calendar.Devel
+_|_|_
+|---|
+|# #|
+|___|
+
+@ utilities-terminal application-x-executable system-run S:secure-shell org.gnome.Ptyxis org.gnome.Logs
+ ___
+|\  |
+|/_ |
+|___|
+
+@ application-x-addon application-x-appliance org.gnome.Shell.Extensions com.mattjakeman.ExtensionManager
+ ()
+/--\
+|  (
+\__/
+
+@ x-office-address-book vcard S:online-accounts org.gnome.Contacts org.gnome.goa-daemon goa-account goa-account-exchange goa-account-google goa-account-owncloud
+ __
+|()|
+|/\|
+|__|
+
+@ application-certificate
+ __
+/  \
+\__/
+ /\
+
+@ media-playback-pause
+| |
+| |
+| |
+
+@ media-skip-forward
+|\ |
+| \|
+| /|
+|/ |
+
+@ media-skip-backward
+| /|
+|/ |
+|\ |
+| \|
+
+@ media-eject
+ /\
+/  \
+----
+
+@ focus-windows shell-focus-windows preferences-desktop-multitasking background-app-ghost S:multitasking
+ ___
+| |_|
+| | |
+|_|_|
+
+@ drive-harddisk drive-harddisk-system drive-harddisk-ieee1394 drive org.gnome.DiskUtility org.gnome.baobab
+ __
+|/\|
+|\/|
+|__|
+
+@ drive-harddisk-solidstate
+ __
+|--|
+|--|
+|__|
+
+@ drive-harddisk-usb
+ __
+|/\|
+|\/|
+ ||
+
+@ drive-removable-media drive-removable-media-usb drive-removable media-removable media
+ []
+|  |
+|  |
+\__/
+
+@ drive-multidisk
+ __
+|=.|
+|=.|
+|=.|
+
+@ drive-optical
+ __
+/()\
+|--|
+|__|
+
+@ media-optical media-optical-cd media-optical-cd-audio media-optical-dvd media-optical-bd
+ __
+/  \
+|()|
+\__/
+
+@ media-flash auth-sim auth-smartcard
+  _
+ / |
+|==|
+|__|
+
+@ media-floppy media-zip media-tape
+ __
+|[]|
+|==|
+|__|
+
+@ computer computer-apple-ipad laptop S:system preferences-system-details
+ ___
+|   |
+|___|
+ ---
+
+@ video-display display-projector tv preferences-desktop-display screenshot-ui-display shell-display-external-only shell-display-built-in-only shell-focus-desktop network-computer S:display org.gnome.Boxes org.gnome.Showtime
+ ___
+|   |
+|___|
+ /_\
+
+@ input-keyboard preferences-desktop-keyboard preferences-desktop-keyboard-shortcuts osk-layout accessibility-keyboard-keys accessibility-sticky-keys accessibility-slow-keys accessibility-bounce-keys S:accessibility-typing S:keyboard org.gnome.Tecla
+ ___
+|:::|
+|:_:|
+
+@ input-dialpad
+...
+...
+...
+
+@ input-mouse accessibility-mouse-keys
+ _
+/|\
+| |
+\_/
+
+@ input-touchpad
+ ___
+|   |
+|---|
+|_|_|
+
+@ input-gaming applications-games
+ ___
+/+ :\
+\/-\/
+
+@ phone orientation-portrait orientation-portrait-inverse orientation-portrait-left orientation-portrait-right phone-apple-iphone multimedia-player multimedia-player-apple-ipod-touch pda auth-sim-locked auth-sim-missing
+ __
+|  |
+|  |
+|()|
+
+@ phone-old call-start call-missed
+/\
+\ \
+ \ \
+  \/
+
+@ audio-headphones audio-headset
+ __
+/  \
+|  |
+#  #
+
+@ audio-speakers audio-card
+ __
+|()|
+|/\|
+|\/|
+
+@ audio-input-microphone microphone-sensitivity-high microphone-sensitivity-medium S:microphone-access org.gnome.Decibels
+ _
+|#|
+\_/
+ |
+
+@ microphone-sensitivity-low
+ _
+| |
+\_/
+ |
+
+@ microphone-sensitivity-muted microphone-disabled microphone-hardware-disabled
+ _ /
+|/|
+/_/
+ |
+
+@ camera-video
+ __
+|  |/
+|  |\
+|__|
+
+@ camera-disabled camera-hardware-disabled
+ __
+|\/|/
+|/\|\
+|__|
+
+@ ac-adapter S:power power-saving
+| |
+/-\
+\_/
+ |
+
+@ thunderbolt thunderbolt-acquiring uninterruptible-power-supply S:thunderbolt-access
+ /
+/_
+ /
+/
+
+@ fingerprint-auth auth-fingerprint fingerprint-detection
+ __
+/__\
+||||
+||||
+
+@ auth-face face-smile user-available
+ __
+/''\
+|\/|
+\__/
+
+@ bluetooth bluetooth-active S:bluetooth
+ |\
+\|/
+/|\
+ |/
+
+@ bluetooth-disabled bluetooth-hardware-disabled
+ |\
+\|/
+/|\x
+ |/
+
+@ bluetooth-disconnected bluetooth-acquiring
+ |\
+\|/.
+/|\.
+ |/
+
+@ dialog-warning emblem-important software-update-urgent weather-severe-alert mail-mark-important task-due task-past-due emblem-not-accessible warning-small fingerprint-detection-warning list-high-priority
+  ^
+ / \
+/ | \
+--.--
+
+@ dialog-error appointment-missed abrt org.freedesktop.GnomeAbrt setroubleshoot_icon
+ ___
+/ | \
+| . |
+\___/
+
+@ dialog-question help-browser help-faq help-contents system-help org.gnome.Yelp
+ ___
+/ ? \
+| . |
+\___/
+
+@ dialog-information help-about info-outline user-info S:about S:device-diagnostics
+ ___
+/ . \
+| | |
+\___/
+
+@4 changes-prevent system-lock-screen channel-secure network-wireless-encrypted emblem-readonly document-admin preferences-system-privacy rotation-locked S:privacy S:screen-lock lock-small
+ _
+/ \
+###
+###
+
+@4 changes-allow channel-insecure rotation-allowed
+ _
+/
+###
+###
+
+@ security-high S:device-security org.gnome.Shell.CaptivePortal
+ /\
+|##|
+\##/
+ \/
+
+@ security-medium
+ /\
+|# |
+\# /
+ \/
+
+@ security-low
+ /\
+|  |
+\  /
+ \/
+
+@ airplane-mode airplane-mode-disabled
+  |
+ /|\
+/ | \
+ /|\
+
+@ network-vpn preferences-system-network-proxy S:network-proxy nm-device-wired-secure
+ _
+/ \__
+\_/||
+
+@ display-brightness weather-clear daytime-sunrise daytime-sunset keyboard-brightness-high
+\|/
+-O-
+/|\
+
+@ night-light weather-clear-night preferences-desktop-screensaver
+ __
+/ /
+| \_
+\__/
+
+@ night-light-disabled
+ __x
+/ /
+| \_
+\__/
+
+@ dark-mode preferences-desktop-appearance S:appearance
+ __
+/ #\
+| #|
+\__/
+
+@ preferences-system-notifications S:notifications
+ /\
+|  |
+/__\
+ ''
+
+@ notifications-disabled no-notifications
+ /\/
+| /|
+//_\
+ ''
+
+@ location-services-active mark-location S:location-access org.gnome.Maps
+ __
+/()\
+\  /
+ \/
+
+@ location-services-disabled
+ __/
+/ /\
+\/ /
+/\/
+
+@ mail-attachment
+ __
+| ||
+| ||
+\_/
+
+@ mail-unread mail-send adw-mail-send mail-message-new
+ ___
+|\ /|
+| v |
+|___|
+
+@ mail-read
+  ^
+/   \
+|\_/|
+|___|
+
+@ chat-message-new
+ ___
+|   |
+|_ _|
+ |/
+
+@ avatar-default adw-avatar-default system-users user-not-tracked contact applications-people S:users
+ ()
+/--\
+|__|
+
+@4 system-switch-user
+()()
+/\/\
+
+@ system-log-out application-exit adw-application-exit
+ __
+| __\
+|   /
+|__
+
+@ system-shutdown
+  |
+/ | \
+|   |
+\___/
+
+@ web-browser preferences-desktop-locale S:region org.gnome.Epiphany firefox
+ ___
+/_|_\
+| | |
+\_|_/
+
+@ system-software-install org.gnome.Software system-update org.fedoraproject.AnacondaInstaller
+ /\
+|--|
+|  |
+|__|
+
+@ preferences-desktop-accessibility accessibility-zoom S:accessibility S:accessibility-zoom org.gnome.Tour
+ o
+-|-
+/ \
+
+@ funnel-outline nautilus-search-filters
+----
+\  /
+ \/
+ ||
+
+@ document-open-recent preferences-system-time alarm appointment-soon org.gnome.clocks S:time
+ __
+/|_\
+\__/
+
+@ weather-overcast weather-few-clouds weather-few-clouds-night org.gnome.Weather
+  _
+_/ \_
+\___/
+
+@ weather-showers weather-showers-scattered
+_/\_
+\__/
+/ /
+
+@ weather-storm
+_/\_
+\__/
+ /_
+ /
+
+@ list-remove value-decrease zoom-out checkbox-mixed radio-mixed dash hc-dash adw-tab-unpin
+---
+
+@text list-remove-all
+--
+
+@text selection-start
+vv
+
+@text selection-end
+^^
+
+@text view-list-ordered lang-enum lang-enum-value lang-typedef
+1=
+2=
+
+@text view-continuous
+[ ]
+[ ]
+
+@text zoom-original
+1:1
+
+@text view-mirror shell-display-mirror
+o/
+/o
+
+@text media-playlist-consecutive
+>>>
+
+@text object-flip-horizontal text-x-script gesture-stretch gesture-pinch
+<>
+
+@text object-flip-vertical
+^
+v
+
+@text view-wrapped
+~>
+
+@text edit-find-replace
+a>b
+
+@text tools-check-spelling accessories-dictionary completion-word lang-variable lang-struct-field
+abc
+
+@text format-text-bold
+B
+
+@text format-text-italic
+/I
+
+@text format-text-underline
+U
+-
+
+@text format-text-strikethrough
+-S-
+
+@text format-text-rich font-select font-x-generic preferences-desktop-font rich-text org.gnome.Characters org.gnome.font-viewer
+Aa
+
+@text format-text-plaintext insert-text
+T
+
+@text gesture-swipe-right gesture-two-finger-swipe-right
+>>
+
+@text gesture-swipe-left gesture-two-finger-swipe-left
+<<
+
+@text insert-object
+{+}
+
+@text quotation
+"
+
+@text document-save-as
+v..
+
+@text folder-projects
+</>
+
+@text application-x-firmware application-x-sharedlib
+01
+
+@text application-rss+xml
+)))
+
+@text computer-fail printer-error printer-warning
+[!]
+
+@text input-tablet tablet touch-disabled touchpad-disabled S:wacom
+[/]
+
+@text camera-switch
+[]@
+
+@text modem S:mobile-network nm-device-wwan
+.:
+||
+
+@text scanner org.gnome.SimpleScan
+[~=
+
+@text dialog-password
+***
+
+@text network-vpn-acquiring
+o..
+
+@text network-vpn-disabled network-vpn-disconnected network-vpn-no-route
+o-x
+
+@text keyboard-brightness keyboard-brightness-medium
+.o.
+
+@text keyboard-brightness-off
+.
+
+@text user-away user-idle gnome-disks-state-standby
+zZ
+
+@text user-offline image-missing adw-tab-icon-missing screen-privacy-disabled user-invisible
+(x)
+
+@text switch-off
+O
+
+@text switch-on
+I
+
+@text user-busy
+</3
+
+@text accessibility-large-text
+AA
+
+@text accessibility-high-contrast
+(/
+
+@text accessibility-menu
+=
+=
+
+@text accessibility-screen-reader S:accessibility-hearing orca
+"))
+
+@text accessibility-visual-alerts
+/!\
+
+@text preferences-desktop-remote-desktop S:desktop-sharing S:remote-desktop org.gnome.Connections
+[~~
+
+@text preferences-color color-select S:color
+rgb
+
+@text preferences-system-parental-controls org.freedesktop.MalcontentControl
+o+
+
+@text preferences-system-devices nautilus-file-chooser-options completion-snippet lang-struct lang-class lang-union lang-namespace
+{}
+
+@text osk-enter
+<-'
+
+@text osk-emoji-picker emoji-people face-smile-big face-laugh
+:D
+
+@text pointer-double-click pointer-secondary-click mouse-secondary-click pointer-drag screenshot-ui-show-pointer
+[>
+ \
+
+@text function-linear libreoffice-math lang-function lang-method
+f(x
+
+@text start-here
+/o\
+
+@text focus-top-bar shell-focus-top-bar
+^^^
+
+@text applications-science
+&&
+
+@text weather-snow
+(_)
+***
+
+@text weather-fog
+=-=
+-=-
+
+@text weather-windy
+~~~
+
+@text weather-tornado
+@
+'
+
+@text face-wink
+;)
+
+@text face-sad face-crying
+:(
+
+@text face-plain face-shutmouth
+:|
+
+@text face-surprise
+:o
+
+@text face-raspberry
+:P
+
+@text face-kiss
+:*
+
+@text face-uncertain face-confused face-worried face-embarrassed
+:/
+
+@text face-cool face-glasses
+B)
+
+@text face-angry
+>:(
+
+@text face-devilish
+>:)
+
+@text face-angel
+O:)
+
+@text face-sick
+:S
+
+@text face-tired face-yawn
+|O
+
+@text face-smirk
+:]
+
+@text face-monkey
+@.@
+
+@text emoji-body emoji-activities
+\o/
+
+@text emoji-food
+o>
+
+@text emoji-nature
+%*
+
+@text emoji-flags
+P~
+
+@text emoji-travel
+/=\
+
+@text emoji-symbols emoji-objects
+!?
+
+@text emoji-recent weather-hourly
+(L
+
+@text S:accessibility-pointing S:mouse input-pointing-stick mouse-test-click mouse-test-scroll
+[>
+
+@text audio-speaker-center audio-speaker-center-back audio-speaker-left audio-speaker-left-back audio-speaker-left-side audio-speaker-right audio-speaker-right-back audio-speaker-right-side audio-speaker-front-left-of-center audio-speaker-front-right-of-center audio-subwoofer
+<))
+
+@text blender
+(oo
+
+@text org.telegram.desktop
+/>
+
+@text org.telegram.desktop-attention
+/>!
+
+@text org.telegram.desktop-mute
+/>x
+
+@text fingerprint-detection-complete
+@*
+
+@text qr-code
+##
+#:
+
+@text lang-include
+#in
+
+@text lang-define
+#de
+
+@text temperature
+~C

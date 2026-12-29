@@ -1,0 +1,28 @@
+# Every colour in the GTK, Shell, Qt, icon and wallpaper themes comes from here.
+# Edit, then run ./build.py and ./install.py again.
+font = "JetBrains Mono"
+
+# Neutral greys, and how much of the current accent is mixed into each (0 to 1).
+[neutral]
+bg      = ["#0a0a0a", 0.02]   # terminal background
+surface = ["#121212", 0.03]   # cards, sidebars, menus
+raised  = ["#1b1b1b", 0.08]   # hover
+line    = ["#373737", 0.20]   # box-drawing borders
+dim     = ["#868686", 0.14]   # comments, disabled text
+fg      = ["#d0d0d0", 0.10]   # normal text
+white   = ["#f4f4f4", 0.04]
+
+# Terminal colours that stay the same whatever the accent is.
+[ansi]
+green   = "#4ee06a"
+red     = "#ff6259"
+yellow  = "#f2c14e"
+orange  = "#ff9a4a"
+blue    = "#64a8ff"
+magenta = "#d98cff"
+cyan    = "#56d4dd"
+
+# GNOME's accents are dark; these settings lift them to terminal brightness.
+[accent]
+lightness = 0.77
+chroma    = 1.2
