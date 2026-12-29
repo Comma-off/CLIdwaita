@@ -1,8 +1,8 @@
-# CLIdwaita
+<h1 align="center"><img src="preview/logo.svg" alt="CLIdwaita" width="760"></h1>
 
 Makes GNOME look like a terminal: libadwaita, GTK 3, GNOME Shell, Qt 5/6 (through Kvantum), an icon
 theme that redraws the icon of every installed app as coloured ASCII art (folders and file types too),
-Ghostty themes, and ASCII wallpapers.
+Ghostty themes, mouse cursors, and ASCII wallpapers.
 Everything follows the accent colour you pick in Settings > Appearance.
 
 ![Files and Text Editor with CLIdwaita](preview/desktop.png)
@@ -27,6 +27,7 @@ Shell theme. Then, in this folder:
 The icons are drawn on your computer from the apps you have, so none are included here.
 
 ![Small icons](preview/small-icons.png)
+![Mouse cursors](preview/cursors.png)
 ![One wallpaper per accent colour](preview/wallpapers.jpg)
 
 ## How it works
@@ -41,6 +42,8 @@ The icons are drawn on your computer from the apps you have, so none are include
   and open windows recolour. Set any other theme and it is left alone.
 - **Small icons:** toolbar, menu and top bar icons are drawings of about 4 x 4 characters in
   `clidwaita/symbolic.txt`. Edit one, then run `./build.py icons && ./install.py`.
+- **Cursors:** drawn in `clidwaita/cursors.py`, in every accent and in sizes 24 to 96. The loading cursor is a
+  `| / - \` spinner.
 - **Drives and USB sticks:** drawn in `clidwaita/devices.py`.
 - **Colours and font:** edit `palette.toml`, then build and install again.
 - **New apps:** `./build.py icons && ./install.py` draws icons for anything installed since.

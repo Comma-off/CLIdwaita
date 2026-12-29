@@ -43,7 +43,8 @@ def accent():
 
 def settings(a):
     wall = f"'{(WALLS / f'{a}.png').as_uri()}'"
-    return {(UI, "gtk-theme"): f"'CLIdwaita-{a}'", (UI, "icon-theme"): f"'CLIdwaita-{a}'", (UI, "color-scheme"): "'prefer-dark'",
+    return {(UI, "gtk-theme"): f"'CLIdwaita-{a}'", (UI, "icon-theme"): f"'CLIdwaita-{a}'", (UI, "cursor-theme"): f"'CLIdwaita-{a}'",
+            (UI, "color-scheme"): "'prefer-dark'",
             (UI, "font-name"): f"'{FONT} 10'", (UT, "name"): f"'CLIdwaita-{a}'",
             (BG, "picture-uri"): wall, (BG, "picture-uri-dark"): wall}
 
@@ -137,7 +138,10 @@ def install():
     STATE.write_text(json.dumps(prev, indent=1))
 
     for src, dst in COPIES.items():
-        shutil.copytree(src, dst, dirs_exist_ok=True)
+        shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("cursors"))
+        if (src / "cursors").is_dir():       # mostly links, which copytree cannot overwrite
+            shutil.rmtree(dst / "cursors", ignore_errors=True)
+            shutil.copytree(src / "cursors", dst / "cursors", symlinks=True)
     for d in DIST.glob("icons/*"):
         (DATA / "icons" / d.name).touch()
     if GHOSTTY.parent.is_dir():

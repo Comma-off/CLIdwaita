@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build everything into dist/. Pass any of: gtk shell qt icons wallpapers ghostty  to build only those."""
+"""Build everything into dist/. Pass any of: gtk shell qt icons cursors wallpapers ghostty logo  to build only those."""
 import importlib
 import sys
 
-PARTS = ["gtk", "shell", "qt", "icons", "wallpapers", "ghostty"]
+PARTS = ["gtk", "shell", "qt", "icons", "cursors", "wallpapers", "ghostty", "logo"]
 
 if __name__ == "__main__":
     names = sys.argv[1:] or PARTS

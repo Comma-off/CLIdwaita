@@ -23,6 +23,7 @@ apply() {
   [ -d "$HOME/.themes/CLIdwaita-$a" ] || return
   [[ $(gsettings get $ui gtk-theme) == "'CLIdwaita"* ]] && gsettings set $ui gtk-theme "CLIdwaita-$a"
   [[ $(gsettings get $ui icon-theme) == "'CLIdwaita"* ]] && gsettings set $ui icon-theme "CLIdwaita-$a"
+  [[ $(gsettings get $ui cursor-theme) == "'CLIdwaita"* ]] && gsettings set $ui cursor-theme "CLIdwaita-$a"
   [[ $(gsettings "${dir[@]}" get $ut name 2>/dev/null) == "'CLIdwaita"* ]] && gsettings "${dir[@]}" set $ut name "CLIdwaita-$a"
   for k in picture-uri picture-uri-dark; do
     cur=$(gsettings get $bg $k)
