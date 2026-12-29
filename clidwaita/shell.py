@@ -12,7 +12,7 @@ EXTRA = """
 stage { font-family: "@{font}", monospace; color: @{fg}; }
 
 /* top bar: a status line */
-#panel { background-color: @{bg}; border-bottom: 1px solid @{line}; font-weight: normal; }
+#panel { background-color: @{bg}; box-shadow: inset 0 -1px 0 0 @{accent}; font-weight: normal; }
 #panel .panel-button, #panel .panel-button.clock-display { border: 0px; border-radius: 0; color: @{fg}; font-weight: normal; box-shadow: none; }
 #panel .panel-button:hover, #panel .panel-button:focus { background-color: @{raised}; color: @{accent}; box-shadow: none; }
 #panel .panel-button:active, #panel .panel-button:checked,
@@ -96,6 +96,7 @@ StEntry:hover { background-color: @{surface}; }
 #dash .dash-item-container .overview-tile:hover .overview-icon, #dash .dash-item-container .show-apps:hover .overview-icon { background-color: @{raised}; box-shadow: inset 0 0 0 1px @{accent}; }
 #dash .dash-item-container .overview-tile .overview-icon, #dash .dash-item-container .show-apps .overview-icon { background-color: transparent; }
 .app-folder { background-color: @{surface}; border: 1px solid @{line}; }
+.show-apps, .show-apps .overview-icon, .show-apps .show-apps-icon { color: @{accent}; }
 .app-grid-running-dot { background-color: @{accent}; border-radius: 0; width: 14px; height: 2px; }
 .search-section-content { background-color: @{bg}; border: 1px solid @{line}; border-radius: 0; box-shadow: none; }
 .workspace-background { border-radius: 0; box-shadow: 0 0 0 1px @{accent}; background-color: @{bg}; }

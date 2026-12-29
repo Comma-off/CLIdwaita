@@ -165,6 +165,8 @@ def install():
     for (schema, key), value in wanted.items():
         if schema == BG and not new_wall and "/backgrounds/clidwaita/" not in gsettings("get", schema, key).stdout:
             continue         # you chose another wallpaper since: keep it
+        if schema == UT and gsettings("get", schema, key, schema=schema).stdout.strip() == value:
+            gsettings("set", schema, key, "''", schema=schema)     # same name as before: makes the Shell load it again
         r = gsettings("set", schema, key, value, schema=schema)
         if r.returncode:
             print(f"could not set {key}: {r.stderr.strip()}")
