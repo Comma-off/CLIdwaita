@@ -24,7 +24,8 @@ Shell theme. Then, in this folder:
 ./install.py --uninstall   # remove it and put your previous settings back
 ```
 
-The icons are drawn on your computer from the apps you have, so none are included here.
+App icons are drawn on your computer from the apps you have. About 50 popular apps also have a simple
+stand-in, so they fit in before you install them; an installed app's own artwork wins at the next build.
 
 ![Small icons](preview/small-icons.png)
 ![Mouse cursors](preview/cursors.png)
@@ -47,6 +48,7 @@ The icons are drawn on your computer from the apps you have, so none are include
   `| / - \` spinner.
 - **Drives and USB sticks:** drawn in `clidwaita/devices.py`.
 - **Colours and font:** edit `palette.toml`, then build and install again.
+- **Popular apps:** the stand-ins are a few shapes each in `clidwaita/popular.py`; adding one takes a line or two.
 - **New apps:** `./build.py icons && ./install.py` draws icons for anything installed since.
 - **After a GNOME upgrade:** build again; the Shell theme is derived from the installed version.
 - Plain-text versions of the icons are in `dist/ascii/`.
@@ -58,4 +60,5 @@ The code and drawings in this repository are under Apache-2.0, see `LICENSE`.
 Some files that `build.py` generates on your computer are derived from other projects and keep their
 licences: the GTK 3 theme from [adw-gtk3](https://github.com/lassekongo83/adw-gtk3) (LGPL-2.1) and the Shell
 theme from GNOME Shell's stylesheet (GPL-2.0-or-later). Icon outlines come from JetBrains Mono (OFL-1.1).
-App logos belong to their owners.
+App names and logos belong
+to their owners; the stand-in icons are our own drawings and not official.

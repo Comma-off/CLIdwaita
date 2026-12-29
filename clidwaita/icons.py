@@ -269,7 +269,8 @@ def build():
     for (name, _), who, why in zip(jobs, users, errors):
         if why:
             print(f"  skipped {name} ({', '.join(who)}): {why}")
-    from . import devices, files, symbolic
+    from . import devices, files, popular, symbolic
+    popular.build({name for (name, _), why in zip(jobs, errors) if not why})
     devices.build()
     files.build()
     symbolic.build()     # last: it skips names that already have a picture
