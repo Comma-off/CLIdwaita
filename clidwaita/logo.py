@@ -1,5 +1,9 @@
-"""The README logo: preview/logo.svg."""
-from .common import ACCENTS, P, ROOT, glyph_path, lift, mix, text_path
+"""The banner: preview/logo.svg for the README, and the same letters in the terminal."""
+import os
+import shutil
+import sys
+
+from .common import ACCENTS, P, ROOT, glyph_path, lift, mix, rgb, text_path
 
 BANNER = r"""
   ____ _     ___    _               _ _
@@ -9,20 +13,35 @@ BANNER = r"""
  \____|_____|___\__,_| \_/\_/ \__,_|_|\__\__,_|
 """.strip("\n").split("\n")
 CW, CH, W, H = 17, 34, 880, 330
+COLS = max(map(len, BANNER))
+STOPS = [lift(ACCENTS[a]) for a in ("teal", "blue", "purple", "pink", "red", "orange", "yellow", "green")]
+
+
+def colour(c):
+    """The rainbow at column c of the banner."""
+    t = c / (COLS - 1) * (len(STOPS) - 1)
+    i = min(int(t), len(STOPS) - 2)
+    return mix(STOPS[i], STOPS[i + 1], round((t - i) * 6) / 6)
+
+
+def show(command):
+    """Print the banner above a script's own output; left out of pipes, logs and narrow terminals."""
+    if not sys.stdout.isatty() or shutil.get_terminal_size().columns < COLS:
+        return
+    env = os.environ
+    plain = "NO_COLOR" in env or env.get("COLORTERM") not in ("truecolor", "24bit")
+    paint = lambda ch, c: ch if plain or ch == " " else "\033[38;2;%d;%d;%dm%s" % (*rgb(colour(c)), ch)
+    rows = ["".join(paint(ch, c) for c, ch in enumerate(row)) for row in BANNER]
+    print("\n" + "\n".join(rows) + ("" if plain else "\033[0m") + f"\n\n> {command}\n", flush=True)
 
 
 def build():
-    cols = max(map(len, BANNER))
-    x0 = (W - cols * CW) / 2
-    stops = [lift(h) for h in ACCENTS.values() if h != ACCENTS["slate"]]
-    order = [stops[i] for i in (1, 0, 7, 6, 5, 4, 3, 2)]       # round the colour wheel
+    x0 = (W - COLS * CW) / 2
     paths = {}
     for r, row in enumerate(BANNER):
         for c, ch in enumerate(row):
             if ch != " ":
-                t = c / (cols - 1) * (len(order) - 1)
-                i = min(int(t), len(order) - 2)
-                paths.setdefault(mix(order[i], order[i + 1], round((t - i) * 6) / 6), []).append(
+                paths.setdefault(colour(c), []).append(
                     glyph_path(ch, x0 + c * CW, 88 + r * CH, CW, CH, nd=1))
     line = lambda text, x, y, col: f'<path fill="{col}" d="{text_path(text, x, y, 9.6, 19.2)}"/>'
     tag = "GNOME, but make it a terminal"
@@ -34,6 +53,6 @@ def build():
            line("$", x0, 58, P["green"]), line("./install.py", x0 + 19.2, 58, P["fg"])]
     svg += [f'<path fill="{k}" d="{"".join(v)}"/>' for k, v in paths.items()]
     svg += [line(">", x0, 280, P["green"]), line(tag, x0 + 19.2, 280, P["fg"]),
-            f'<rect class="c" x="{x0 + 19.2 + (len(tag) + .5) * 9.6:.1f}" y="281" width="9.6" height="18" fill="{order[0]}"/>', "</svg>"]
+            f'<rect class="c" x="{x0 + 19.2 + (len(tag) + .5) * 9.6:.1f}" y="281" width="9.6" height="18" fill="{STOPS[0]}"/>', "</svg>"]
     (ROOT / "preview/logo.svg").write_text("\n".join(svg) + "\n")
     print("logo: preview/logo.svg")

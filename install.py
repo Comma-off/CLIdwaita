@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from clidwaita.common import ACCENTS, DIST, FONT  # noqa: E402
 from clidwaita.ghostty import LABEL  # noqa: E402
+from clidwaita.logo import show  # noqa: E402
 
 HOME = Path.home()
 CONF = Path(os.environ.get("XDG_CONFIG_HOME") or HOME / ".config")
@@ -217,4 +218,6 @@ def uninstall():
     print("CLIdwaita removed and your previous settings are back.")
 
 
-uninstall() if "--uninstall" in sys.argv[1:] else install()
+removing = "--uninstall" in sys.argv[1:]
+show("removing the theme" if removing else "installing for your user")
+uninstall() if removing else install()
