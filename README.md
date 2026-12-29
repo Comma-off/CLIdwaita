@@ -39,7 +39,8 @@ The icons are drawn on your computer from the apps you have, so none are include
   it matched to the accent; pick another picture and it stays.
 - **Ghostty:** `CLI-blue`, `CLI-teal`, `CLI-green`, `CLI-yellow`, `CLI-orange`, `CLI-red`, `CLI-pink`,
   `CLI-purple` and `CLI-gray` (GNOME's "slate"). While the config uses one of these, it follows the accent
-  and open windows recolour. Set any other theme and it is left alone.
+  and open windows recolour. Text and greys are shades of the accent, the background matches GTK 4 windows, and red and green stay
+  recognisable for errors and diffs. Set any other theme and it is left alone.
 - **Small icons:** toolbar, menu and top bar icons are drawings of about 4 x 4 characters in
   `clidwaita/symbolic.txt`. Edit one, then run `./build.py icons && ./install.py`.
 - **Cursors:** drawn in `clidwaita/cursors.py`, in every accent and in sizes 24 to 96. The loading cursor is a
