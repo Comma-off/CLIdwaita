@@ -30,7 +30,7 @@ def build():
            "<style>@keyframes b{50%{opacity:0}}.c{animation:b 1.1s steps(1) infinite}</style>",
            f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" fill="{P["bg"]}" stroke="{P["line"]}" stroke-width="2"/>',
            f'<path d="M1 42H{W - 1}" stroke="{P["line"]}" stroke-width="2"/>',
-           line("- CLIdwaita -", (W - 13 * 9.6) / 2, 12, P["fg"]), line("[_][ ][x]", W - 9 * 9.6 - 16, 12, P["dim"]),
+           line("- CLIdwaita -", (W - 13 * 9.6) / 2, 12, P["fg"]), line("[_][^][x]", W - 9 * 9.6 - 16, 12, P["dim"]),
            line("$", x0, 58, P["green"]), line("./install.py", x0 + 19.2, 58, P["fg"])]
     svg += [f'<path fill="{k}" d="{"".join(v)}"/>' for k, v in paths.items()]
     svg += [line(">", x0, 280, P["green"]), line(tag, x0 + 19.2, 280, P["fg"]),

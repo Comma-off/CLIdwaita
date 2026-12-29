@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-from .common import DIST, P, outline
+from .common import DIST, P, outline, text_path
 
 TABLE = Path(__file__).with_name("symbolic.txt")
 
@@ -38,6 +38,11 @@ def text(rows):
     x0, y0 = ((lo[i] + hi[i]) / 2 for i in (0, 1))
     d = "".join("MLCZ"[op] + " ".join(f"{8 + (x - x0) * k:.2f} {8 + (y - y0) * k:.2f}" for x, y in ps) for op, ps in ops)
     return f'<path fill="@FILL@" d="{d}"/>'
+
+
+def key(ch):
+    """One letter where the font puts it: _ sits low and ^ high, as in [_][^][x]."""
+    return f'<path fill="@FILL@" d="{text_path(ch, 2.5, -4, 11, 22)}"/>'
 
 
 def art(rows):
@@ -180,11 +185,11 @@ def table():
         lines = block.strip("\n").split("\n")
         if not lines[0]:
             continue
-        head = re.fullmatch(r"@(text|[\d.]*) (.+)", lines[0])
+        head = re.fullmatch(r"@(text|key|[\d.]*) (.+)", lines[0])
         if not head or len(lines) < 2:
             raise SystemExit(f"symbolic.txt: expected '@ names' and a drawing, got: {lines[0]}")
         mode, names = head[1], head[2].replace("S:", "org.gnome.Settings-").split()
-        body = text(lines[1:]) if mode == "text" else drawn([l.rstrip() for l in lines[1:]], float(mode or 0))
+        body = text(lines[1:]) if mode == "text" else key(lines[1]) if mode == "key" else drawn([l.rstrip() for l in lines[1:]], float(mode or 0))
         for n in names:
             out.setdefault(n, body)
     return out

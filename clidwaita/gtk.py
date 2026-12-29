@@ -112,10 +112,6 @@ windowcontrols { border-spacing: 2px; }
 windowcontrols > button { padding: 4px 3px; min-width: 26px; background: none; }
 windowcontrols > button:hover:not(:disabled), windowcontrols > button:active:not(:disabled) { background: none; }
 windowcontrols > button > image { padding: 2px 5px; -gtk-icon-size: 14px; background-color: transparent; }
-windowcontrols > button.close > image { -gtk-icon-source: -gtk-recolor(url("close-symbolic.svg")); }
-windowcontrols > button.minimize > image { -gtk-icon-source: -gtk-recolor(url("minimize-symbolic.svg")); }
-windowcontrols > button.maximize > image { -gtk-icon-source: -gtk-recolor(url("maximize-symbolic.svg")); }
-window.maximized windowcontrols > button.maximize > image { -gtk-icon-source: -gtk-recolor(url("restore-symbolic.svg")); }
 windowcontrols > button:hover > image { background-color: @{raised}; color: @{accent}; }
 windowcontrols > button.close:hover > image { background-color: @{raised}; color: @{red}; }
 
@@ -228,8 +224,9 @@ button:checked, button.text-button:checked, button:checked:hover:not(:disabled),
 button.suggested-action { background-color: @{accent}; color: @{bg}; font-weight: bold; }
 button.destructive-action { background-color: @{red}; color: @{bg}; font-weight: bold; }
 button.suggested-action:hover, button.destructive-action:hover { background-color: @{white}; color: @{bg}; }
-button.titlebutton { background: none; box-shadow: none; }
-button.titlebutton image { background: none; box-shadow: none; padding: 4px; }
+button.titlebutton { background: none; box-shadow: none; padding: 0 2px; }
+button.titlebutton.titlebutton.titlebutton:not(#x) { margin: 0; min-width: 24px; background-color: transparent; background-image: none; }
+button.titlebutton.titlebutton.titlebutton:not(#x):not(#y) image { @{brackets3} background-color: transparent; box-shadow: none; padding: 3px 5px; }
 button.titlebutton.close { -gtk-icon-source: -gtk-recolor(url("assets/close-symbolic.svg")); }
 button.titlebutton.minimize { -gtk-icon-source: -gtk-recolor(url("assets/minimize-symbolic.svg")); }
 button.titlebutton.maximize { -gtk-icon-source: -gtk-recolor(url("assets/maximize-symbolic.svg")); }

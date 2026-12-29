@@ -4,7 +4,20 @@
 #   the drawing, up to about 5 x 4 characters, ended by an empty line
 #
 # "@3.4 names" sets the character size (the whole icon is 16). "@text names" writes the
-# line in the normal font instead. Battery, volume, Wi-Fi and mobile signal are in symbolic.py.
+# line in the normal font instead, and "@key names" one letter that keeps its place on the line
+# (the window buttons). Battery, volume, Wi-Fi and mobile signal are in symbolic.py.
+
+@key window-close preview-close
+x
+
+@key window-minimize
+_
+
+@key window-maximize
+^
+
+@key window-restore
+v
 
 @ list-add value-increase tab-new adw-tab-new window-new zoom-in bookmark-new address-book-new contact-new appointment-new
  |
@@ -89,15 +102,12 @@ ___\
  ||
 ----
 
-@3 window-close remove-custom-icon mail-mark-junk process-stop edit-clear preview-close cancel-operation file-operation-cancelled call-stop action-unavailable media-tape-eject cross-small
+@3 remove-custom-icon mail-mark-junk process-stop edit-clear cancel-operation file-operation-cancelled call-stop action-unavailable media-tape-eject cross-small
 \ /
  x
 / \
 
-@3.4 window-minimize
-____
-
-@ window-maximize media-playback-stop view-paged orientation-landscape orientation-landscape-inverse adw-adaptive-preview paper focus-legacy-systray checkbox video-single-display screenshot-ui-window preferences-desktop-apps screencast-stop
+@ media-playback-stop view-paged orientation-landscape orientation-landscape-inverse adw-adaptive-preview paper focus-legacy-systray checkbox video-single-display screenshot-ui-window preferences-desktop-apps screencast-stop
  __
 |  |
 |  |
@@ -108,7 +118,7 @@ ____
 | /|
 |v_|
 
-@ window-restore edit-copy view-restore video-joined-displays
+@ edit-copy view-restore video-joined-displays
 /--
 | __
  /  \
